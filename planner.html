@@ -2337,6 +2337,7 @@ function nav(p,btn){
   if(p==='scores')renderScores();
   if(p==='revision'){renderRevision();renderTodayRevPanel();}
 }
+function mobNavActive(btn){document.querySelectorAll('.mob-nav-btn').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 function navTo(p){
   const btn=document.querySelector(`.nav-item[data-page="${p}"]`);
   nav(p,btn);
