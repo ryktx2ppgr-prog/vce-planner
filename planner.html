@@ -1303,7 +1303,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
       </div>
     </div>
   </div>
-  <div class="task-search-wrap"><span class="ts-icon"><i data-lucide="search"></i></span><input type="text" id="task-search" placeholder="Search tasks…" oninput="renderTasks()" autocomplete="off"/></div>
+  <div class="task-search-wrap"><span class="ts-icon"><i data-lucide="search"></i></span><input type="text" id="task-search" placeholder="Search tasks…" oninput="renderTasks()" autocomplete="off" maxlength="100"/></div>
   <div class="bulk-bar" id="bulk-bar">
     <span class="bulk-count" id="bulk-count">0 selected</span>
     <button class="abtn sm green" onclick="bulkDone()">Mark done</button>
@@ -1334,7 +1334,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
         <div class="sh" style="margin-bottom:.65rem">Add custom block</div>
         <div class="frow" style="grid-template-columns:auto 1fr auto auto auto">
           <div class="fg"><label>Time</label><input type="time" id="plan-time" style="max-width:110px"/></div>
-          <div class="fg"><label>Activity</label><input type="text" id="plan-title" placeholder="e.g. Math revision, Gym, Study break…"/></div>
+          <div class="fg"><label>Activity</label><input type="text" id="plan-title" placeholder="e.g. Math revision, Gym, Study break…" maxlength="150"/></div>
           <div class="fg"><label>Type</label>
             <select id="plan-type">
               <option value="study">Study</option><option value="gym">Gym</option>
@@ -1484,7 +1484,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
       <button class="abtn sm" id="ce-toggle-btn" onclick="toggleCEList()" style="background:var(--border);color:var(--text)">Show events</button>
     </div>
     <div class="frow" style="grid-template-columns:1fr 1fr;gap:10px;margin-bottom:.65rem">
-      <div class="fg"><label>Event name</label><input type="text" id="ce-name" placeholder="e.g. English tutor, Gym…"/></div>
+      <div class="fg"><label>Event name</label><input type="text" id="ce-name" placeholder="e.g. English tutor, Gym…" maxlength="200"/></div>
       <div class="fg"><label>Date</label><input type="date" id="ce-date"/></div>
     </div>
     <div class="frow" style="grid-template-columns:1fr auto;gap:10px;margin-bottom:.65rem">
@@ -1980,7 +1980,7 @@ function renderSubjManageList(){
         <input type="color" value="${hexVal}" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none" onchange="changeSubjectColor('${s.id}',this.value)"/>
       </label>
       <input class="subj-manage-inp" type="text" value="${s.label.replace(/"/g,'&quot;')}"
-        onchange="renameSubject('${s.id}',this.value)" onblur="renameSubject('${s.id}',this.value)"/>
+        onblur="renameSubject('${s.id}',this.value)"/>
       <button class="subj-manage-del" onclick="deleteSubject('${s.id}')" title="Delete subject">×</button>
     </div>`;
   }).join('');
@@ -2023,9 +2023,12 @@ async function addNewSubject(){
   const label=inp.value.trim();
   if(!label){errEl.textContent='Enter a subject name.';errEl.style.display='block';return;}
   errEl.style.display='none';
+  const addBtn=document.querySelector('[onclick="addNewSubject()"]');
+  if(addBtn)addBtn.disabled=true;
   const colorNum=(userSubjects.length%8)+1;
   const order=userSubjects.length;
   const {data,error}=await sb.from('subjects').insert({user_id:currentUser.id,label,color:colorNum,display_order:order}).select().single();
+  if(addBtn)addBtn.disabled=false;
   if(error){errEl.textContent=error.message;errEl.style.display='block';return;}
   userSubjects.push(data);
   buildSubjMaps();
@@ -3816,7 +3819,7 @@ function smBuildFeynman(){
   ];
   return steps.map((s,i)=>`
     <div class="sm-step">
-      <div class="sm-step-num">Step ${s.n} of 4</div>
+      <div class="sm-step-num">Step ${s.n} of ${steps.length}</div>
       <div class="sm-step-title">${s.title}</div>
       <div class="sm-step-hint">${s.hint}</div>
       <textarea id="feyn-${i}" rows="${s.rows}" placeholder="${s.ph}"></textarea>
@@ -5608,7 +5611,7 @@ init().then(()=>{
       <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:.5rem">Add new subject</div>
       <div style="display:flex;gap:.5rem">
         <div class="subj-new-wrap">
-          <input type="text" id="subj-new-name" class="subj-manage-inp" placeholder="Search VCE subjects…" style="width:100%;box-sizing:border-box"
+          <input type="text" id="subj-new-name" class="subj-manage-inp" placeholder="Search VCE subjects…" style="width:100%;box-sizing:border-box" maxlength="100"
             oninput="filterSubjNewDrop(this.value)"
             onfocus="openSubjNewDrop()"
             onblur="setTimeout(closeSubjNewDrop,160)"
@@ -5699,7 +5702,7 @@ init().then(()=>{
 
           <!-- Single item form -->
           <div class="rs-item-form" style="margin-top:.5rem">
-            <input type="text" id="rs-item-name" placeholder="Or add one item manually…"/>
+            <input type="text" id="rs-item-name" placeholder="Or add one item manually…" maxlength="120"/>
             <div class="rs-item-form-row">
               <select id="rs-item-type">
                 <option value="practice-sac">Practice SAC</option>
