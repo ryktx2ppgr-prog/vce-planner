@@ -32,17 +32,17 @@
   --sbg:#eeedf8;--stxt:#1a1714;--smuted:rgba(26,23,20,.62);--ssep:#dddaf0;--shover:rgba(99,102,241,.08);--slink:rgba(26,23,20,.58);
   --c5:#5e9a7c;--c5-bg:#f1f8f4;--c5-br:#c4e4d2;
   --c6:#c07898;--c6-bg:#fcf0f5;--c6-br:#e8c4d4;
-  --c7:#b87848;--c7-bg:#faf4ec;--c7-br:#e8d4b8;
+  --c7:#7a5020;--c7-bg:#faf4ec;--c7-br:#e8d4b8;
   --c8:#7478d4;--c8-bg:#f0f0fc;--c8-br:#ccd0f0;
   --eng:#5e9a7c;--eng-bg:#f1f8f4;--eng-br:#c4e4d2;
   --rel:#8870c4;--rel-bg:#f4f0fc;--rel-br:#d4c8f0;
   --mth:#5880c0;--mth-bg:#eef4fc;--mth-br:#c0d0ec;
-  --gmth:#b87848;--gmth-bg:#faf4ec;--gmth-br:#e8d4b8;
+  --gmth:#7a5020;--gmth-bg:#faf4ec;--gmth-br:#e8d4b8;
   --sac:#c07898;--sac-bg:#fcf0f5;
   --exam:#5880c0;--exam-bg:#eef4fc;
-  --high:#c84848;--high-bg:#fceeee;
+  --high:#b03232;--high-bg:#fceeee;
   --green:#3d7a5c;--green-bg:#f1f8f4;
-  --amber:#b87848;--amber-bg:#faf4ec;
+  --amber:#7a5020;--amber-bg:#faf4ec;
 }
 [data-theme=dark]{
   --bg:#1d1b18;--surface:#252220;--border:#38342c;
@@ -153,8 +153,9 @@ button:focus-visible,a:focus-visible,[tabindex="0"]:focus-visible{outline:2px so
 .tf-add-inline{height:36px;padding:0 14px;background:var(--accent);color:#fff;border:none;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:none;transition:opacity .15s}
 .tf-add-inline:hover{filter:brightness(1.08)}
 #task-form-card.open .tf-add-inline{display:none}
-#task-form-expand,#ev-form-expand{max-height:0;overflow:hidden;transition:max-height .3s cubic-bezier(0.16,1,0.3,1)}
-#task-form-card.open #task-form-expand,#ev-form-card.open #ev-form-expand{max-height:300px}
+#task-form-expand,#ev-form-expand{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(0.16,1,0.3,1)}
+#task-form-card.open #task-form-expand,#ev-form-card.open #ev-form-expand{grid-template-rows:1fr}
+.tf-expand-inner{overflow:hidden}
 #task-form-card.open .tf-bar,#ev-form-card.open .tf-bar{border-bottom:1px solid var(--border)}
 select.subj-sel{font-weight:600;border-width:2px}
 
@@ -282,7 +283,7 @@ select.subj-sel{font-weight:600;border-width:2px}
 .tc:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.07)}
 .tc.done{opacity:.4}.tc.done .ttitle{text-decoration:line-through}.tc.urgent{outline:1.5px solid var(--high);outline-offset:-1px}
 .tc.missed{opacity:.55;background:var(--amber-bg)!important;border-color:var(--amber)!important}.tc.missed .ttitle{text-decoration:line-through;color:var(--muted)}
-.cw.missed-cw{border-color:var(--amber)!important;background:rgba(184,120,72,.08)!important}.cw.missed-cw::after{content:'×';font-size:14px;font-weight:700;color:var(--amber);line-height:1}
+.cw.missed-cw{border-color:var(--amber)!important;background:rgba(122,80,32,.08)!important}.cw.missed-cw::after{content:'×';font-size:14px;font-weight:700;color:var(--amber);line-height:1}
 .b-missed{background:var(--amber-bg);color:var(--amber)}
 .b-rev{background:rgba(94,154,124,.15);color:var(--green);border:1px solid rgba(94,154,124,.3)}
 .skipbtn{background:transparent;border:1px solid var(--border);cursor:pointer;font-size:11px;padding:2px 7px;border-radius:6px;color:var(--muted);transition:all .15s;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif}.skipbtn:hover{border-color:var(--amber);color:var(--amber)}
@@ -664,7 +665,7 @@ select.subj-sel.c-gmth{background:var(--gmth-bg);border-color:var(--gmth-br);col
 .fc-deck-chip-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fc-chip-del{background:none;border:none;color:var(--muted);font-size:14px;line-height:1;cursor:pointer;padding:0;flex-shrink:0;transition:color .15s}
 .fc-chip-del:hover{color:var(--high)}
-.fc-missed-banner{background:rgba(184,120,72,.08);border:1.5px solid var(--amber);border-radius:10px;padding:.65rem 1rem;font-size:13px;color:var(--amber);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
+.fc-missed-banner{background:rgba(122,80,32,.08);border:1.5px solid var(--amber);border-radius:10px;padding:.65rem 1rem;font-size:13px;color:var(--amber);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem}
 .fc-missed-review-btn{font-size:12px;font-weight:700;padding:4px 14px;border-radius:8px;background:var(--amber);color:#fff;border:none;cursor:pointer;white-space:nowrap;transition:filter .15s}
 .fc-missed-review-btn:hover{filter:brightness(1.1)}
 .fc-save-row{display:flex;gap:8px;align-items:flex-end;margin-top:.5rem;margin-bottom:.25rem}
@@ -835,7 +836,7 @@ select.subj-sel.c-gmth{background:var(--gmth-bg);border-color:var(--gmth-br);col
 @media print{
   .sidebar,.sidebar-show-tab,.tbtn,.sba-btn,.tf-add-inline,#task-form-expand,.toolbar-wrap,.task-search-wrap,.bulk-bar,
   button:not(.cw),.nav-item,#tour-overlay,#tour-spotlight,#tour-box,.dbtn,.urgbtn,.skipbtn,.sl-del,.badge-new,
-  .page:not(.active),#notif-modal,#sac-celebrate-modal,#cmd-palette,#weekly-review-modal{display:none!important}
+  .page:not(.active),#notif-modal,#settings-modal,#sac-celebrate-modal,#cmd-palette,#weekly-review-modal{display:none!important}
   body,.main-wrap{margin:0!important;padding:0!important}
   .main-wrap{margin-left:0!important}
   body{background:#fff!important;color:#000!important}
@@ -898,6 +899,14 @@ select.subj-sel.c-gmth{background:var(--gmth-bg);border-color:var(--gmth-br);col
 .notif-modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.75rem 2rem;max-width:420px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .notif-modal-title{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:.3rem}
 .notif-modal-sub{font-size:13px;color:var(--muted);margin-bottom:1.25rem;line-height:1.5}
+#settings-modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9100;display:none;align-items:center;justify-content:center;padding:1rem}
+#settings-modal.open{display:flex}
+.settings-modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;width:min(460px,96vw);max-height:88vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column}
+.settings-modal-hdr{display:flex;align-items:center;padding:1.4rem 1.75rem 1.1rem;border-bottom:1px solid var(--border);flex-shrink:0}
+.settings-modal-title{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;color:var(--text);flex:1}
+.settings-modal-close{background:transparent;border:none;cursor:pointer;font-size:1.4rem;color:var(--muted);line-height:1;padding:2px 6px;border-radius:7px;transition:background .15s}
+.settings-modal-close:hover{background:var(--border)}
+.settings-modal-body{padding:1.1rem 1.75rem 1.25rem;flex:1}
 .notif-row{display:flex;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
 .notif-row:last-of-type{border-bottom:none}
 .notif-row-label{flex:1;font-size:13.5px;color:var(--text);font-weight:500}
@@ -1101,6 +1110,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
 #sr-modal.open .sr-box,
 #task-time-modal.open .ttm-box,
 #notif-modal.open .notif-modal-box,
+#settings-modal.open .settings-modal-box,
 #subj-modal.open .subj-modal-box,
 #sac-remind-modal.open .sac-modal-box,
 #sac-celebrate-modal.open .sac-modal-box,
@@ -1185,14 +1195,11 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
   </nav>
   <div class="sidebar-bottom">
     <div class="sidebar-sep"></div>
-    <button class="sidebar-link" onclick="openNotifModal()"><i data-lucide="bell"></i>Notifications</button>
-    <button id="pwa-install-btn" onclick="pwaInstall()" class="sidebar-link"><i data-lucide="smartphone"></i>Get the App</button>
-    <button class="sidebar-link" onclick="replayTour()"><i data-lucide="play-circle"></i>Tutorial</button>
-    <a class="sidebar-link" href="suggestions.html"><i data-lucide="message-circle"></i>Suggestions</a>
     <div class="sbr-actions">
       <div id="sync-dot" class="sync-dot" title=""></div>
       <button class="cmd-hint-btn" onclick="openCmdPalette()" title="Open command palette (⌘K)">⌘K</button>
       <button class="tbtn" id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode"><i data-lucide="moon"></i></button>
+      <button class="tbtn" onclick="openSettings()" title="Settings"><i data-lucide="settings"></i></button>
       <button class="sba-btn" onclick="logout()" title="Sign out"><i data-lucide="log-out"></i></button>
     </div>
   </div>
@@ -1245,6 +1252,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
     <div class="hstat accent"><div class="hstat-num" id="hs-streak">0</div><div class="hstat-label">Day streak <i data-lucide="flame" style="width:11px;height:11px;color:var(--accent);vertical-align:-1px"></i></div></div>
   </div>
   <div id="h-subj-chips" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem"></div>
+  <div id="h-atar-snap" style="display:none;margin-bottom:1.25rem"></div>
   <div id="h-urgent-sac" style="margin-bottom:1.25rem;display:none"></div>
   <div id="h-past-sac-nudge" style="display:none;margin-bottom:1.25rem"></div>
   <div id="h-tip-wrap"></div>
@@ -1287,8 +1295,8 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
       <input type="text" id="task-input" class="tf-inp" placeholder="Add a task…" onfocus="taskFormOpen()" autocomplete="off" maxlength="200"/>
       <button class="tf-add-inline" id="tf-add-inline-btn" onclick="addTask()">+ Add</button>
     </div>
-    <div id="task-form-expand">
-      <div id="tf-no-subj-warn" style="display:none;margin:0 1.25rem .75rem;padding:.6rem .9rem;background:rgba(184,120,72,.1);border:1px solid rgba(184,120,72,.3);border-radius:10px;font-size:12.5px;color:var(--amber)">No subjects yet — <button onclick="openSubjModal()" style="background:none;border:none;color:var(--amber);font-weight:700;cursor:pointer;padding:0;font-family:inherit;font-size:inherit;text-decoration:underline">add one in Subjects</button> first.</div>
+    <div id="task-form-expand"><div class="tf-expand-inner">
+      <div id="tf-no-subj-warn" style="display:none;margin:0 1.25rem .75rem;padding:.6rem .9rem;background:rgba(122,80,32,.1);border:1px solid rgba(122,80,32,.3);border-radius:10px;font-size:12.5px;color:var(--amber)">No subjects yet — <button onclick="openSubjModal()" style="background:none;border:none;color:var(--amber);font-weight:700;cursor:pointer;padding:0;font-family:inherit;font-size:inherit;text-decoration:underline">add one in Subjects</button> first.</div>
       <div style="padding:0 1.25rem 1.25rem">
         <div class="frow" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:.75rem">
           <div class="fg"><label>Subject</label><select id="subj-input" class="subj-sel" onchange="colourSel(this);updateEvLink()"></select></div>
@@ -1301,7 +1309,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
           <button class="abtn" id="task-submit-btn" onclick="addTask()">+ Add task</button>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
   <div class="task-search-wrap"><span class="ts-icon"><i data-lucide="search"></i></span><input type="text" id="task-search" placeholder="Search tasks…" oninput="renderTasks()" autocomplete="off" maxlength="100"/></div>
   <div class="bulk-bar" id="bulk-bar">
@@ -1443,7 +1451,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
     <div class="tf-bar">
       <input type="text" id="ev-name" class="tf-inp" placeholder="Add a SAC or Exam…" onfocus="evFormOpen()" autocomplete="off" maxlength="200"/>
     </div>
-    <div id="ev-form-expand">
+    <div id="ev-form-expand"><div class="tf-expand-inner">
       <div style="padding:0 1.25rem 1.25rem">
         <div class="frow" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:.85rem">
           <div class="fg"><label>Subject</label><select id="ev-subj" class="subj-sel" onchange="colourSel(this)"></select></div>
@@ -1455,7 +1463,7 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
           <button class="abtn" id="ev-submit-btn" onclick="addEvent()">+ Add</button>
         </div>
       </div>
-    </div>
+    </div></div>
   </div>
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
@@ -1626,9 +1634,14 @@ input:checked+.toggle-slider::before{transform:translateX(18px)}
   <!-- ATAR estimator -->
   <div class="card" style="margin-bottom:1.25rem">
     <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;flex-wrap:wrap">
-      <div>
+      <div style="flex:1">
         <div class="sh" style="margin-bottom:.1rem">ATAR Estimator</div>
-        <div style="font-size:12.5px;color:var(--muted)">Predicted study scores (out of 50). Best 5 are used for aggregate.</div>
+        <div style="font-size:12.5px;color:var(--muted)">Predicted study scores (out of 50). Best 5 subjects are used for the aggregate.</div>
+        <button onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.textContent=this.nextElementSibling.style.display==='none'?'How is this calculated? ▸':'How is this calculated? ▾'" style="margin-top:.35rem;font-size:11.5px;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;font-family:inherit;font-weight:600">How is this calculated? ▸</button>
+        <div style="display:none;margin-top:.5rem;padding:.65rem .9rem;background:rgba(99,102,241,.05);border:1px solid rgba(99,102,241,.15);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.65">
+          <strong style="color:var(--text)">VTAC formula:</strong> English + 3 best other subjects + 10% of 5th + 10% of 6th = aggregate (max 211.6). The aggregate is converted to an ATAR using the statewide distribution. Subjects may be scaled up or down based on historical cohort performance.<br><br>
+          <strong style="color:var(--text)">Study scores</strong> are out of 50 — the state median is always 30. Enter your predicted study scores above to see your estimated ATAR. For SAC results already logged, use "Load from Results."
+        </div>
       </div>
       <div style="margin-left:auto;text-align:center">
         <div class="atar-result" id="atar-est-val">—</div>
@@ -1744,7 +1757,7 @@ function setSyncStatus(s){
   const el=document.getElementById('sync-dot');
   if(!el)return;
   el.className='sync-dot'+(s?' '+s:'');
-  el.title=s==='saving'?'Saving…':s==='saved'?'Synced':s==='error'?'Sync failed':'';
+  el.title=s==='saving'?'Saving…':s==='saved'?'All changes synced':s==='error'?'Sync error — check your internet connection':'';
 }
 
 async function syncPush(){
@@ -1757,7 +1770,7 @@ async function syncPush(){
     localStorage.setItem('vce-synced-at',now);
     setSyncStatus('saved');
     setTimeout(()=>setSyncStatus(''),2500);
-  }catch(e){setSyncStatus('error');console.error('[sync]',e?.message||e);showToast('Sync failed — your data is saved locally');setTimeout(()=>setSyncStatus(''),4000);}
+  }catch(e){setSyncStatus('error');console.error('[sync]',e?.message||e);showToast('Sync failed — check your connection. Data is saved locally.');setTimeout(()=>setSyncStatus(''),5000);}
   finally{_syncing=false;}
 }
 
@@ -3194,6 +3207,27 @@ function renderHome(){
   document.getElementById('hs-streak').textContent=streak;
   // subject countdown chips
   renderSubjChips();
+  // ATAR snapshot
+  const atarSnap=document.getElementById('h-atar-snap');
+  if(atarSnap){
+    const est=quickAtarEstimate();
+    if(est!==null){
+      const target=parseFloat(localStorage.getItem(UID_PREFIX+'atar-target')||'0')||0;
+      const diff=target?(est-target).toFixed(2):null;
+      const diffLabel=diff?(+diff>=0?`<span style="color:var(--green);font-weight:600">+${diff} above target</span>`:`<span style="color:var(--high);font-weight:600">${diff} from target</span>`):'';
+      atarSnap.style.display='block';
+      atarSnap.innerHTML=`<div style="display:flex;align-items:center;gap:1rem;padding:.85rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:14px">
+        <div style="flex:1">
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:.15rem">Predicted ATAR</div>
+          <div style="display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap">
+            <span style="font-family:'Fraunces',serif;font-size:2rem;font-weight:700;color:var(--accent);line-height:1">${est.toFixed(2)}</span>
+            ${diffLabel}
+          </div>
+        </div>
+        <button onclick="nav('scores',document.querySelector('.nav-item[data-page=scores]'))" style="flex-shrink:0;font-size:12px;padding:.4rem .85rem;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;transition:all .15s" onmouseover="this.style.borderColor='var(--accent)';this.style.color='var(--accent)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Full estimate →</button>
+      </div>`;
+    }else{atarSnap.style.display='none';}
+  }
   // health check — subject progress cards
   const hHealthEl=document.getElementById('h-health');
   const hHealthWrap=document.getElementById('h-health-wrap');
@@ -4077,7 +4111,7 @@ function renderScores(){
   // per-subject cards
   const grid=document.getElementById('scores-subj-grid');
   if(!grid)return;
-  if(!userSubjects.length){grid.innerHTML='<div style="color:var(--muted);font-size:13px">No subjects yet — add them in the sidebar settings.</div>';return;}
+  if(!userSubjects.length){grid.innerHTML='<div style="color:var(--muted);font-size:13px">No subjects yet — <button onclick="navTo(\'subjects\')" style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;font-family:inherit;font-size:inherit;text-decoration:underline">add them in Subjects</button> first.</div>';return;}
   const COLOR_DOT=['#5ab87a','#a870e0','#6090e0','#d8903a','#40c8c8','#e87090','#e89030','#8080f0'];
   grid.innerHTML=userSubjects.map((s,si)=>{
     const sub=scores.filter(r=>r.subj===s.id);
@@ -5200,7 +5234,7 @@ function renderAtarPrevRows(){
 
 function renderATARRows(){
   const wrap=document.getElementById('atar-subj-rows');
-  if(!wrap||!userSubjects.length){if(wrap)wrap.innerHTML='<div style="font-size:13px;color:var(--muted);padding:.3rem 0">Add subjects in settings first.</div>';renderAtarPrevRows();calcATAR();return;}
+  if(!wrap||!userSubjects.length){if(wrap)wrap.innerHTML='<div style="font-size:13px;color:var(--muted);padding:.3rem 0">Add your subjects in the <button onclick="navTo(\'subjects\')" style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;padding:0;font-family:inherit;font-size:inherit;text-decoration:underline">Subjects</button> section first.</div>';renderAtarPrevRows();calcATAR();return;}
   const engId=localStorage.getItem(UID_PREFIX+'atar-english')||'';
   wrap.innerHTML=userSubjects.map(s=>{
     const avg=sacAvgForSubject(s.id);
@@ -5440,6 +5474,29 @@ function calcATAR(){
   }
 }
 
+function quickAtarEstimate(){
+  if(!userSubjects||!userSubjects.length)return null;
+  const englishId=localStorage.getItem(UID_PREFIX+'atar-english');
+  const scores=userSubjects.map(s=>{
+    const v=parseFloat(localStorage.getItem(UID_PREFIX+'atar-ss-'+s.id)||'0')||0;
+    if(!v)return null;
+    const factor=getScalingFactor(s.label);
+    const scaled=applyScaling(v,factor);
+    return{scaled,isEnglish:String(s.id)===String(englishId)};
+  }).filter(Boolean);
+  if(!scores.length)return null;
+  const eng=scores.find(s=>s.isEnglish);
+  let agg=0;
+  if(eng){
+    const others=scores.filter(s=>!s.isEnglish).sort((a,b)=>b.scaled-a.scaled);
+    agg=Math.min(211.6,eng.scaled+(others[0]?.scaled||0)+(others[1]?.scaled||0)+(others[2]?.scaled||0)+.1*(others[3]?.scaled||0)+.1*(others[4]?.scaled||0));
+  }else{
+    const sorted=[...scores].sort((a,b)=>b.scaled-a.scaled);
+    agg=Math.min(211.6,(sorted[0]?.scaled||0)+(sorted[1]?.scaled||0)+(sorted[2]?.scaled||0)+(sorted[3]?.scaled||0)+.1*(sorted[4]?.scaled||0)+.1*(sorted[5]?.scaled||0));
+  }
+  return aggToATAR(agg);
+}
+
 // ── NOTIFICATIONS ─────────────────────────────────────────────────────────────
 // ── SAC REMINDER & CELEBRATION ──────────────────────────────────────────────
 const SAC_CEL_MSGS=[
@@ -5511,12 +5568,14 @@ function markEventDone(id){
   renderEvents();renderHome();
 }
 
-function openNotifModal(){
+function openSettings(){
   loadNotifSettings();
-  document.getElementById('notif-modal').classList.add('open');
+  document.getElementById('settings-modal').classList.add('open');
 }
-function closeNotifModal(){document.getElementById('notif-modal').classList.remove('open');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNotifModal();});
+function closeSettings(){document.getElementById('settings-modal').classList.remove('open');}
+function openNotifModal(){openSettings();}
+function closeNotifModal(){closeSettings();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings();});
 
 function loadNotifSettings(){
   const s=JSON.parse(localStorage.getItem('vce-notif-settings')||'{}');
@@ -5558,7 +5617,7 @@ function notifTestAndClose(){
   if(s.master&&Notification.permission==='granted'){
     checkAndSendNotifications(true);
   }
-  closeNotifModal();
+  closeSettings();
 }
 
 function checkAndSendNotifications(force=false){
@@ -5625,34 +5684,61 @@ init().then(()=>{
   </div>
 </div>
 
-<div id="notif-modal">
-  <div class="notif-modal-box">
-    <div class="notif-modal-title">Notifications</div>
-    <div class="notif-modal-sub">Get reminders so nothing slips through the cracks. Your browser will ask for permission the first time.</div>
-    <div class="notif-row">
-      <div><div class="notif-row-label">Enable notifications</div><div class="notif-row-sub">Master switch — controls all reminders below</div></div>
-      <label class="toggle-wrap"><input type="checkbox" id="notif-master" onchange="notifMasterToggle()"><span class="toggle-slider"></span></label>
+<div id="settings-modal">
+  <div class="settings-modal-box">
+    <div class="settings-modal-hdr">
+      <div class="settings-modal-title">Settings</div>
+      <button class="settings-modal-close" onclick="closeSettings()">×</button>
     </div>
-    <div class="notif-row">
-      <div><div class="notif-row-label">Tasks due today</div><div class="notif-row-sub">Morning reminder of what's due</div></div>
-      <label class="toggle-wrap"><input type="checkbox" id="notif-tasks" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
+    <div class="settings-modal-body">
+      <div class="settings-section">
+        <div class="settings-sec-title">Notifications</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:.9rem;line-height:1.5">Get reminders so nothing slips through. Your browser will ask for permission once.</div>
+        <div class="settings-row">
+          <div class="settings-row-info"><div class="settings-row-title">Enable notifications</div><div class="settings-row-sub">Master switch for all reminders below</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="notif-master" onchange="notifMasterToggle()"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info"><div class="settings-row-title">Tasks due today</div><div class="settings-row-sub">Morning reminder of what's on</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="notif-tasks" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-info"><div class="settings-row-title">SAC / Exam approaching</div><div class="settings-row-sub">3 days and 1 day before each event</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="notif-sacs" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="settings-row" style="border-bottom:none">
+          <div class="settings-row-info"><div class="settings-row-title">Daily study nudge</div><div class="settings-row-sub">Reminder at <input type="time" id="notif-time" value="19:00" onchange="saveNotifSettings()" style="border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;padding:3px 6px;outline:none;margin:0 3px"> each evening</div></div>
+          <label class="toggle-wrap"><input type="checkbox" id="notif-daily" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
+        </div>
+        <div id="notif-status" style="font-size:12px;color:var(--muted);margin-top:.5rem;min-height:16px"></div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-sec-title">App</div>
+        <div class="settings-row" style="border-bottom:none">
+          <div class="settings-row-info"><div class="settings-row-title">Install as app</div><div class="settings-row-sub">Add to your home screen for instant access</div></div>
+          <button id="pwa-install-btn" onclick="pwaInstall()" class="abtn sm">Install</button>
+        </div>
+      </div>
+      <div class="settings-section" style="margin-bottom:0">
+        <div class="settings-sec-title">Help</div>
+        <div class="settings-row">
+          <div class="settings-row-info"><div class="settings-row-title">Interactive tutorial</div><div class="settings-row-sub">Replay the guided walkthrough of every feature</div></div>
+          <button onclick="closeSettings();setTimeout(replayTour,200)" class="abtn sm">Start</button>
+        </div>
+        <div class="settings-row" style="border-bottom:none">
+          <div class="settings-row-info"><div class="settings-row-title">Give feedback</div><div class="settings-row-sub">Suggest improvements or report a bug</div></div>
+          <a href="suggestions.html" class="abtn sm" style="text-decoration:none;display:inline-flex;align-items:center">Open</a>
+        </div>
+      </div>
     </div>
-    <div class="notif-row">
-      <div><div class="notif-row-label">SAC / Exam approaching</div><div class="notif-row-sub">3 days and 1 day before each event</div></div>
-      <label class="toggle-wrap"><input type="checkbox" id="notif-sacs" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
+    <div style="padding:1rem 1.75rem 1.25rem;border-top:1px solid var(--border)">
+      <button class="abtn" onclick="notifTestAndClose()" style="width:100%">Save &amp; close</button>
     </div>
-    <div class="notif-row" style="border-bottom:none">
-      <div><div class="notif-row-label">Daily study nudge</div><div class="notif-row-sub">
-        Reminder at <input type="time" id="notif-time" value="19:00" onchange="saveNotifSettings()" style="border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;padding:3px 6px;outline:none;margin-left:2px"> each day</div></div>
-      <label class="toggle-wrap"><input type="checkbox" id="notif-daily" onchange="saveNotifSettings()"><span class="toggle-slider"></span></label>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:1.25rem">
-      <button class="abtn" onclick="notifTestAndClose()" style="flex:1">Save &amp; close</button>
-      <button onclick="closeNotifModal()" style="background:transparent;border:1px solid var(--border);color:var(--muted);padding:0 18px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;cursor:pointer">Cancel</button>
-    </div>
-    <div id="notif-status" style="font-size:12px;color:var(--muted);margin-top:.6rem;text-align:center;min-height:16px"></div>
   </div>
 </div>
+
+<!-- legacy notif-modal kept for backward compat with any code that still refs it -->
+<div id="notif-modal" style="display:none!important"></div>
 
 <!-- REVISION SCHEDULE MODAL -->
 <div id="rs-modal">
@@ -5664,6 +5750,9 @@ init().then(()=>{
         <div class="rs-head-date" id="rs-head-date"></div>
       </div>
       <button class="rs-close" onclick="closeRevSchedule()">✕</button>
+    </div>
+    <div style="padding:.55rem 1.25rem;background:rgba(99,102,241,.04);border-bottom:1px solid var(--border);font-size:12px;color:var(--muted);line-height:1.5">
+      Add your topics below — the planner will space them out automatically using spaced repetition, showing each item again just before you'd normally forget it. Mark items done as you review them.
     </div>
     <div class="rs-body">
       <!-- LEFT: items + availability -->
