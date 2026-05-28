@@ -363,6 +363,9 @@ select.subj-sel{font-weight:600;border-width:2px}
 .ecard-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;flex-shrink:0;padding-top:.25rem}
 .ecard .ev-subj{margin-bottom:.4rem}
 .ecard-left .ev-done-btn,.ecard-left .ev-done-chip{margin-top:.65rem}
+.ecard.is-exam-card{border-width:2.5px;grid-column:span 2}
+.ecard.is-exam-card .ev-num{font-size:3.5rem}
+.ev-xp-hint{font-size:10px;font-weight:800;text-align:right;margin-top:5px;letter-spacing:.03em;opacity:.75}
 
 /* ── CALENDAR ── */
 .cal-hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem}
@@ -2847,7 +2850,11 @@ function renderEvents(){
     const doneEl=done
       ?`<div class="ev-done-chip"><i data-lucide="check" style="width:11px;height:11px;pointer-events:none"></i> Completed</div>`
       :`<button class="ev-done-btn" onclick="markEventDone(${e.id})"><i data-lucide="check" style="width:12px;height:12px;pointer-events:none"></i> Mark done</button>`;
-    return`<div class="ecard${ip&&!done?' past':''}${done?' done-ev':''}" style="background:${BG[e.subject]};border-color:${BR[e.subject]}"><button class="evdel" onclick="removeEvent(${e.id})">×</button><button class="evdel" onclick="startEvEdit(${e.id})" style="right:2.2rem" title="Edit"><i data-lucide="pencil" style="width:13px;height:13px;pointer-events:none"></i></button><div class="ecard-body"><div class="ecard-left"><div class="ev-type${isExam?' is-exam':''}" style="background:rgba(0,0,0,.09);color:${NC[e.subject]}">${isExam?'EXAM':'SAC'}</div><div class="ev-title">${e.name}</div><div class="ev-subj">${SUBJ[e.subject].label}</div><div class="ev-date">${ds}</div>${doneEl}</div><div class="ecard-right"><div class="ev-num" style="color:${done?'var(--green)':NC[e.subject]}">${numVal}</div><div class="ev-dl" style="${done||ip?'color:var(--green);font-weight:700':''}">${dl}</div></div></div></div>`;
+    const badgeStyle=isExam
+      ?`background:${NC[e.subject]};color:#fff`
+      :`background:rgba(0,0,0,.09);color:${NC[e.subject]}`;
+    const xpHint=isExam?`<div class="ev-xp-hint" style="color:${done?'var(--green)':NC[e.subject]}">+75 XP</div>`:'';
+    return`<div class="ecard${isExam?' is-exam-card':''}${ip&&!done?' past':''}${done?' done-ev':''}" style="background:${BG[e.subject]};border-color:${BR[e.subject]}"><button class="evdel" onclick="removeEvent(${e.id})">×</button><button class="evdel" onclick="startEvEdit(${e.id})" style="right:2.2rem" title="Edit"><i data-lucide="pencil" style="width:13px;height:13px;pointer-events:none"></i></button><div class="ecard-body"><div class="ecard-left"><div class="ev-type${isExam?' is-exam':''}" style="${badgeStyle}">${isExam?'EXAM':'SAC'}</div><div class="ev-title">${e.name}</div><div class="ev-subj">${SUBJ[e.subject].label}</div><div class="ev-date">${ds}</div>${doneEl}</div><div class="ecard-right"><div class="ev-num" style="color:${done?'var(--green)':NC[e.subject]}">${numVal}</div><div class="ev-dl" style="${done||ip?'color:var(--green);font-weight:700':''}">${dl}</div>${xpHint}</div></div></div>`;
   }
   document.getElementById('ev-upcoming').innerHTML=upcoming.length?upcoming.map(ecard).join(''):`<p style="color:var(--muted);font-size:13px">No upcoming events yet.</p>`;
   document.getElementById('ev-past').innerHTML=past.length?[...past].reverse().map(ecard).join(''):`<p style="color:var(--muted);font-size:13px">None yet.</p>`;
@@ -3239,13 +3246,15 @@ function renderHome(){
       const diff=target?(est-target).toFixed(2):null;
       const diffLabel=diff?(+diff>=0?`<span style="color:var(--green);font-weight:600">+${diff} above target</span>`:`<span style="color:var(--high);font-weight:600">${diff} from target</span>`):'';
       atarSnap.style.display='block';
-      atarSnap.innerHTML=`<div style="padding:1.25rem 1.5rem;background:rgba(99,102,241,.07);border:2px solid rgba(99,102,241,.25);border-radius:16px">
-        <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.5rem">Predicted ATAR</div>
-        <div style="display:flex;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.65rem">
-          <span style="font-family:'Fraunces',serif;font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1">${est.toFixed(2)}</span>
-          <div style="padding-bottom:.3rem">${diffLabel||'<span style="font-size:12px;color:var(--muted)">Set a target in ATAR Estimator</span>'}</div>
+      atarSnap.innerHTML=`<div style="display:flex;align-items:center;gap:.9rem;padding:.75rem 1rem;background:rgba(99,102,241,.06);border:1.5px solid rgba(99,102,241,.2);border-radius:12px">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:.15rem">Predicted ATAR</div>
+          <div style="display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap">
+            <span style="font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:var(--accent);line-height:1">${est.toFixed(2)}</span>
+            ${diffLabel}
+          </div>
         </div>
-        <button onclick="nav('scores',document.querySelector('.nav-item[data-page=scores]'))" style="font-size:12px;padding:.4rem 1rem;border-radius:9px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;cursor:pointer;transition:all .15s" onmouseover="this.style.background='var(--accent)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--accent)'">Open full estimate →</button>
+        <button onclick="nav('scores',document.querySelector('.nav-item[data-page=scores]'))" style="flex-shrink:0;font-size:12px;padding:.35rem .85rem;border-radius:9px;border:1.5px solid rgba(99,102,241,.3);background:transparent;color:var(--accent);font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;cursor:pointer;white-space:nowrap">Estimate →</button>
       </div>`;
     }else{atarSnap.style.display='none';}
   }
@@ -5498,13 +5507,23 @@ function calcATAR(){
 function quickAtarEstimate(){
   if(!userSubjects||!userSubjects.length)return null;
   const englishId=localStorage.getItem(UID_PREFIX+'atar-english');
-  const scores=userSubjects.map(s=>{
+  // current subjects (cap at 50, same as calcATAR)
+  const currScores=userSubjects.map(s=>{
     const v=parseFloat(localStorage.getItem(UID_PREFIX+'atar-ss-'+s.id)||'0')||0;
     if(!v)return null;
-    const factor=getScalingFactor(s.label);
-    const scaled=applyScaling(v,factor);
+    const raw=Math.min(50,Math.max(0,v));
+    const scaled=raw>0?applyScaling(raw,getScalingFactor(s.label)):0;
     return{scaled,isEnglish:String(s.id)===String(englishId)};
   }).filter(Boolean);
+  // previous subjects from ATAR estimator (same logic as calcATAR)
+  const prevScores=atarLoadPrev().filter(r=>r.score!=='').map(r=>{
+    const scoreVal=parseFloat(r.score)||0;
+    if(!scoreVal)return null;
+    const rawSS=scoreVal>50?estimateStudyScore(scoreVal):Math.min(50,Math.max(0,scoreVal));
+    const scaled=rawSS>0?applyScaling(rawSS,getScalingFactor(r.name||'')):0;
+    return{scaled,isEnglish:false};
+  }).filter(Boolean);
+  const scores=[...currScores,...prevScores];
   if(!scores.length)return null;
   const eng=scores.find(s=>s.isEnglish);
   let agg=0;
